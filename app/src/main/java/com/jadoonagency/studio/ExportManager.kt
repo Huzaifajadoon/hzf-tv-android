@@ -138,7 +138,8 @@ class ExportManager(private val context: Context) {
                         .build()
                     TextOverlay.createStaticTextOverlay(span, settings)
                 }
-                videoEffects.add(OverlayEffect(ImmutableList.copyOf(overlays)))
+                @Suppress("UNCHECKED_CAST")
+                videoEffects.add(OverlayEffect(overlays as List<androidx.media3.effect.TextureOverlay>))
             }
 
             EditedMediaItem.Builder(mediaItem)
